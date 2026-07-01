@@ -1,6 +1,4 @@
 import requests
-import base64
-from urllib.parse import urlencode
 import os 
 from dotenv import load_dotenv
 
@@ -23,8 +21,8 @@ class ExactOnlineAuth:
     access_token = r.json()["accessToken"]
   
     auth = ExactOnlineAuth(
-        client_id="your_client_id_here", 
-        client_secret="your_client_secret_here", 
+        client_id=self.client_id, 
+        client_secret=self.client_secret, 
         access_token=access_token
     )
     return auth
